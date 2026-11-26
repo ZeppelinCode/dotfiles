@@ -33,3 +33,6 @@ keymap("i", "<C-t>", function()
 end, opts)
 -- Inside the terminal: Ctrl+T hides it (the shell keeps running)
 keymap("t", "<C-t>", "<Cmd>close<CR>", opts)
+
+-- Make `:w` save every modified buffer (expands to `:wall`); `:w foo.txt` etc. still behave normally
+vim.cmd([[cnoreabbrev <expr> w (getcmdtype() ==# ':' && getcmdline() ==# 'w') ? 'wall' : 'w']])

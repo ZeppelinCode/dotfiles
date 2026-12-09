@@ -5,5 +5,3 @@ require("config.lazy")
 
 vim.g.snacks_animate = false
 -- vim.opt.relativenumber = false
-
-require("hardtime").setup()
